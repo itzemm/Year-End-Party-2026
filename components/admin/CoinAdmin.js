@@ -75,7 +75,7 @@ export default function CoinAdmin() {
           <div className="host-rules">
             <GameRules game="coin" big />
             <div className="host-rules-side">
-              <Coin flip={null} />
+              <JoinQr path="/games" label="Scan to play" />
               <OtherGameNotice name={otherGame} />
               <button className="btn primary big" onClick={() => act("ready")} disabled={busy || Boolean(otherGame)}>
                 🪙 Show the coin
@@ -83,18 +83,28 @@ export default function CoinAdmin() {
             </div>
           </div>
         ) : coin.flips === 0 ? (
-          <div className="host-play">
-            <Coin flip={null} big />
-            <p className="coin-waiting">Everyone stand up — hands on your head for Heads, or on your hips for Tails!</p>
-            <OtherGameNotice name={otherGame} />
-            {flipButton}
+          <div className="coin-play">
+            <div className="host-play">
+              <Coin flip={null} big />
+              <p className="coin-waiting">Everyone stand up — hands on your head for Heads, or on your hips for Tails!</p>
+              <OtherGameNotice name={otherGame} />
+              {flipButton}
+            </div>
+            <div className="coin-play-qr">
+              <JoinQr path="/games" label="Scan to play" />
+            </div>
           </div>
         ) : (
-          <div className="host-play">
-            <Coin flip={coin} big />
-            <CoinResult coin={coin} now={now} />
-            <OtherGameNotice name={otherGame} />
-            {flipButton}
+          <div className="coin-play">
+            <div className="host-play">
+              <Coin flip={coin} big />
+              <CoinResult coin={coin} now={now} />
+              <OtherGameNotice name={otherGame} />
+              {flipButton}
+            </div>
+            <div className="coin-play-qr">
+              <JoinQr path="/games" label="Scan to play" />
+            </div>
           </div>
         )}
         {error && <p className="note error-text center">{error}</p>}
