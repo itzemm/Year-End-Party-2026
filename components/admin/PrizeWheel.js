@@ -24,7 +24,7 @@ export default function PrizeWheel({ entries, target, spinMs, onStopped }) {
     setRotation((prev) => {
       const base = prev - (((prev % 360) + 360) % 360);
       const landing = (((360 - (i + 0.5) * slice + jitter) % 360) + 360) % 360;
-      return base + 360 * Math.max(4, Math.round(spinMs / 1250)) + landing; // ~4 turns for 5s, ~8 for 10s
+      return base + 360 * Math.max(6, Math.round(spinMs / 1250)) + landing; // ~8 turns for 10s, ~12 for 15s
     });
     setSpinning(true);
     const t = setTimeout(() => {
