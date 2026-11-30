@@ -3,37 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { serverNow } from "@/lib/hooks";
 
-// Engraved quarterback in a throwing pose (drawn twice: light highlight + dark cut).
-function Quarterback({ mirror = false }) {
-  const shape = (
-    <>
-      {/* helmet + face mask */}
-      <circle cx="50" cy="20" r="9.5" />
-      <path d="M57 19 h7 M57 24 h6" strokeWidth="2.4" fill="none" />
-      {/* torso with shoulder pads */}
-      <path d="M36 33 Q50 27 64 33 L60 62 L41 62 Z" />
-      {/* throwing arm raised back, holding the ball */}
-      <path d="M61 35 L71 25 L74 11" strokeWidth="7" fill="none" />
-      <ellipse cx="75" cy="7" rx="7.5" ry="4.6" transform="rotate(-35 75 7)" />
-      {/* other arm pointing forward */}
-      <path d="M40 37 L28 45 L20 43" strokeWidth="7" fill="none" />
-      {/* legs in stride */}
-      <path d="M45 61 L39 76 L33 90" strokeWidth="8" fill="none" />
-      <path d="M56 61 L63 74 L67 90" strokeWidth="8" fill="none" />
-    </>
-  );
-  const flip = mirror ? "translate(100 0) scale(-1 1)" : undefined;
+// The GWM COO quarterback otter, struck in gold (same on both sides so its lettering reads correctly).
+const OTTER = { src: "/coin/otter.webp", w: 600, h: 640 };
+function QuarterbackOtter() {
+  const h = 118;
+  const w = (h * OTTER.w) / OTTER.h;
   return (
-    <g transform="translate(-50 -52)">
-      <g transform={flip} strokeLinecap="round" strokeLinejoin="round">
-        <g fill="#fff2b8" stroke="#fff2b8" opacity="0.55" transform="translate(-1.2 -1.2)">
-          {shape}
-        </g>
-        <g fill="#8a5a12" stroke="#8a5a12">
-          {shape}
-        </g>
-      </g>
-    </g>
+    <image href={OTTER.src} x={-w / 2} y={-50} width={w} height={h} preserveAspectRatio="xMidYMid meet" />
   );
 }
 
@@ -64,10 +40,8 @@ function CoinFace({ side }) {
           {heads ? "FIRST MILE" : "LAST MILE"}
         </textPath>
       </text>
-      <g transform="translate(0 12) scale(0.78)">
-        <Quarterback mirror={!heads} />
-      </g>
-      <text y="80" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="700" fontSize="12" letterSpacing="4" fill="#7a4f0e">
+      <QuarterbackOtter />
+      <text y="82" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="700" fontSize="12" letterSpacing="4" fill="#7a4f0e">
         {heads ? "HEADS" : "TAILS"}
       </text>
       {/* shine */}
