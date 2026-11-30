@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { serverNow } from "@/lib/hooks";
 
 // The GWM COO quarterback otter, struck in gold (same on both sides so its lettering reads correctly).
-const OTTER = { src: "/coin/otter.webp", w: 600, h: 640 };
+const OTTER = { src: "/coin/otter.webp?v=hd", w: 878, h: 900 };
 function QuarterbackOtter() {
-  const h = 118;
+  const h = 124;
   const w = (h * OTTER.w) / OTTER.h;
   return (
-    <image href={OTTER.src} x={-w / 2} y={-50} width={w} height={h} preserveAspectRatio="xMidYMid meet" />
+    <image href={OTTER.src} x={-w / 2} y={-53} width={w} height={h} preserveAspectRatio="xMidYMid meet" />
   );
 }
 
@@ -33,7 +33,6 @@ function CoinFace({ side }) {
         <rect key={i} x="-1.2" y="-98" width="2.4" height="7" fill="#e9c25a" transform={`rotate(${i * 5})`} />
       ))}
       <circle r="89" fill={`url(#${id}-g)`} stroke="#9c6b15" strokeWidth="2" />
-      <circle r="80" fill="none" stroke="#a8741a" strokeWidth="1.6" strokeDasharray="2 3" />
       {/* engraved title along the top */}
       <text fontFamily="Georgia, serif" fontWeight="700" fontSize="21" letterSpacing="3" fill="#7a4f0e">
         <textPath href={`#${id}-arc`} startOffset="50%" textAnchor="middle">
