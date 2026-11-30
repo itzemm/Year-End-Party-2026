@@ -78,7 +78,7 @@ function CoinFace({ side }) {
 
 // The golden coin. When `flip` changes ({ result, flippedAt, revealAt }) it is tossed
 // up, spins and lands on the result exactly at revealAt (server time).
-export default function Coin({ flip, big = false }) {
+export default function Coin({ flip, big = false, phone = false }) {
   const [rotation, setRotation] = useState(flip?.result === "tails" ? 180 : 0);
   const [anim, setAnim] = useState(null); // { ms } while tossing
   const last = useRef(flip?.flippedAt ?? null);
@@ -102,7 +102,7 @@ export default function Coin({ flip, big = false }) {
   }, [flip?.flippedAt, flip?.revealAt, flip?.result]);
 
   return (
-    <div className={`coin-stage ${big ? "big" : ""}`}>
+    <div className={`coin-stage ${big ? "big" : ""} ${phone ? "phone" : ""}`}>
       <div className={`coin-toss ${anim ? "tossing" : ""}`} key={anim?.key} style={anim ? { animationDuration: `${anim.ms}ms` } : undefined}>
         <div
           className="coin3d"

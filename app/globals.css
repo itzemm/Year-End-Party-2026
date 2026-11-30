@@ -2223,3 +2223,34 @@ button.stage-card:hover {
   color: var(--frost);
   text-align: center;
 }
+
+/* Bigger coin on guests' phones */
+.coin-stage.phone {
+  width: min(100%, 420px);
+}
+@media (max-width: 560px) {
+  .coin-stage.phone {
+    width: 100%;
+  }
+  .coin-player {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}
+@media (max-width: 560px) {
+  .panel:has(.coin-player) {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .panel:has(.coin-player) > .eyebrow,
+  .panel:has(.coin-player) > .panel-title,
+  .panel:has(.coin-player) > .muted {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .coin-player {
+    border: none;
+    background: none;
+    padding: 8px 0;
+  }
+}

@@ -12,8 +12,8 @@ export default function CoinPlayer() {
   const now = useServerNow(200, Boolean(coin?.revealAt));
   if (coin === undefined) return <p className="muted center">Shaking the snow globe…</p>;
   return (
-    <div className="panel-inner">
-      <Coin flip={coin.flippedAt ? coin : null} />
+    <div className="panel-inner coin-player">
+      <Coin flip={coin.flippedAt ? coin : null} phone />
       <CoinResult coin={coin} now={now} />
       {!coin.flips && <GameRules game="coin" />}
     </div>
