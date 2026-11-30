@@ -65,18 +65,26 @@ export default function ZoomAdmin() {
     <div className="stack">
       <HostPanel game={game} items={items} onControl={control} error={error} />
       <section className="panel">
-        <div className="panel-head">
-          <h2 className="panel-title">🖼️ Pictures &amp; answers</h2>
-          <button className="btn small" onClick={() => setShowItems((v) => !v)} disabled={anyUnsaved && showItems}>
-            {showItems ? "🙈 Hide pictures & answers" : "👁 Show pictures & answers"}
-          </button>
-        </div>
-        {!showItems ? (
-          <p className="muted">
-            Hidden so nobody sees the answers on screen.{" "}
-            {items && `${items.filter(Boolean).length} of ${items.length} pictures saved${items.slice(0, ZOOM_ROUNDS).every(Boolean) ? " — ready to play" : ""}.`}
-          </p>
-        ) : (
+        <button
+          type="button"
+          className={`collapse-head ${showItems ? "open" : ""}`}
+          aria-expanded={showItems}
+          onClick={() => {
+            if (showItems && anyUnsaved && !confirm("Some pictures have unsaved changes. Collapse anyway? (Unsaved changes will be lost.)")) return;
+            setShowItems((v) => !v);
+          }}
+        >
+          <span className="collapse-arrow" aria-hidden="true">
+            ▸
+          </span>
+          <span className="panel-title">🖼️ Pictures &amp; answers</span>
+          <span className="collapse-summary">
+            {items && `${items.filter(Boolean).length} of ${items.length} saved${items.slice(0, ZOOM_ROUNDS).every(Boolean) ? " · ready to play" : ""}`}
+            {" · "}
+            {showItems ? "click to collapse" : "click to expand (answers hidden)"}
+          </span>
+        </button>
+        {!showItems ? null : (
         <>
         <p className="muted">
           Upload one picture per round and type the answer. The <b>test round</b> (optional) is played first so everyone can practise —

@@ -2278,3 +2278,41 @@ button.stage-card:hover {
     justify-self: center;
   }
 }
+/* Collapsible section header */
+.collapse-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  width: 100%;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.collapse-head .panel-title {
+  margin: 0;
+}
+.collapse-arrow {
+  display: inline-block;
+  color: var(--ice);
+  font-size: 1.1rem;
+  transition: transform 0.2s;
+}
+.collapse-head.open .collapse-arrow {
+  transform: rotate(90deg);
+}
+.collapse-summary {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.collapse-head:hover .collapse-summary {
+  color: var(--frost);
+}
+.collapse-head.open + * {
+  margin-top: 10px;
+}
