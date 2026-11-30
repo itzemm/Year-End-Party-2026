@@ -2138,3 +2138,88 @@ button.stage-card:hover {
   margin: 0;
   font-size: 0.95rem;
 }
+
+/* Heads or Tails coin */
+.coin-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(100%, 300px);
+  padding-top: 20px;
+  perspective: 1000px;
+}
+.coin-stage.big {
+  width: min(100%, 420px);
+}
+.coin-toss {
+  width: 100%;
+  aspect-ratio: 1;
+}
+.coin-toss.tossing {
+  animation-name: coin-toss;
+  animation-timing-function: ease-in-out;
+}
+@keyframes coin-toss {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-45%) scale(1.12); }
+  70% { transform: translateY(0) scale(1); }
+  82% { transform: translateY(-6%) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+.coin3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d; /* no filter here: it would flatten the 3D flip */
+}
+.coin-face {
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+}
+.coin-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.coin-face.tails {
+  transform: rotateY(180deg);
+}
+.coin-shadow {
+  width: 60%;
+  height: 16px;
+  margin-top: 10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.45), transparent 70%);
+}
+.coin-shadow.tossing {
+  animation-name: coin-shadow;
+  animation-timing-function: ease-in-out;
+}
+@keyframes coin-shadow {
+  35% { transform: scale(0.5); opacity: 0.4; }
+  70% { transform: scale(1); opacity: 1; }
+}
+.coin-result {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  color: var(--glow);
+  text-align: center;
+  animation: pop-in 0.4s ease-out;
+}
+.coin-result small {
+  display: block;
+  font-family: var(--body);
+  font-size: 0.45em;
+  color: var(--frost);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.coin-waiting {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--frost);
+  text-align: center;
+}

@@ -6,11 +6,13 @@ import ZoomAdmin from "./ZoomAdmin";
 import SunAdmin from "./SunAdmin";
 import LuckyAdmin from "./LuckyAdmin";
 import StageAdmin from "./StageAdmin";
+import CoinAdmin from "./CoinAdmin";
 import LiveSwitch from "./LiveSwitch";
 import { clearPasscode, resetAllGames } from "@/lib/store";
 import { useAdminStatus } from "@/lib/hooks";
 
 const SECTIONS = [
+  { id: "coin", label: "Heads or Tails", icon: "🪙", Component: CoinAdmin },
   { id: "stage", label: "Spotlight", icon: "🎤", Component: StageAdmin },
   { id: "zoom", label: "Guess the Image", icon: "🔍", Component: ZoomAdmin },
   { id: "sun", label: "Smallest Unique Number", icon: "🔢", Component: SunAdmin },
@@ -19,7 +21,7 @@ const SECTIONS = [
 
 export default function AdminApp() {
   const status = useAdminStatus();
-  const [active, setActive] = useState("stage");
+  const [active, setActive] = useState("coin");
 
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get("section");

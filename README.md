@@ -1,6 +1,6 @@
 # Winter Wonderland — Year End Party 2026 ❄️⛄
 
-A party site for ~150 guests: name-only tickets, three live phone games (Spotlight, Guess the Image, Smallest Unique Number) and a lucky-draw wheel. Deploys to Vercel.
+A party site for ~150 guests: name-only tickets, four live games (Heads or Tails, Spotlight, Guess the Image, Smallest Unique Number) and a lucky-draw wheel. Deploys to Vercel.
 
 ## Who sees what
 
@@ -26,12 +26,15 @@ Logging in is name-only (no code), so a guest could open someone else's ticket b
 
 ## Admin area
 
-Click the snow globe in the top-right corner and enter the game admin password: **`games123`** (set `ADMIN_PASSCODE` in Vercel to change it). The games run in this order: **Spotlight → Guess the Image → Smallest Unique Number**, then the **Lucky Draw**.
+Click the snow globe in the top-right corner and enter the game admin password: **`games123`** (set `ADMIN_PASSCODE` in Vercel to change it). The games run in this order: **Heads or Tails → Spotlight → Guess the Image → Smallest Unique Number**, then the **Lucky Draw**.
 
 **⛶ Big screen** (on every game and the lucky draw) goes full screen and scales the whole view up to fill about 90% of the projector, so all text is very large. Admin-only controls are hidden on the big screen, and keyboard shortcuts keep working.
 
 ### What guests see
 At the top of every admin section: **📱 Guests' Games tab shows: Nothing / Spotlight / Guess the Image / Smallest Unique Number**. Click one to put it on everyone's phone; **Nothing** shows guests “No games currently”. It also switches automatically: starting a game (Draw names / Start game / Start round) shows it, and Stop / Reset switches back to Nothing. **Only one game can be in progress at a time**: the other games' start buttons are disabled until it's finished or stopped.
+
+### 0. Heads or Tails (before Spotlight)
+Everyone stands. Before each flip, guests put their hands on their **head for Heads (First Mile)** or on their **hips for Tails (Last Mile)**. Press **🪙 Flip!** (or Space / →): the golden coin is tossed and spins on the big screen and on guests' phones, then lands on **Heads – FIRST MILE** or **Tails – LAST MILE** (both faces carry an engraved quarterback). Wrong guess? Sit down. Flip as many times as you like, until 10 or fewer players are left. **↺ Start again** resets the flip counter.
 
 ### 1. Spotlight (on stage)
 1. **🎲 Draw 5 names**: 5 random guests are called up on stage, and their phones say “You're on stage!”. **Nobody is drawn twice** (until *Start over*). **↻ not here** swaps someone out.

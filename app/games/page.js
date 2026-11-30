@@ -3,11 +3,12 @@
 import ZoomPlayer from "@/components/games/ZoomPlayer";
 import SunPlayer from "@/components/games/SunPlayer";
 import StagePlayer from "@/components/games/StagePlayer";
+import CoinPlayer from "@/components/games/CoinPlayer";
 import { fetchLive } from "@/lib/store";
 import { usePolling } from "@/lib/hooks";
 import { gameById } from "@/lib/games";
 
-const PLAYERS = { stage: StagePlayer, zoom: ZoomPlayer, sun: SunPlayer };
+const PLAYERS = { coin: CoinPlayer, stage: StagePlayer, zoom: ZoomPlayer, sun: SunPlayer };
 
 // Guests only see the game the host has put live; it switches automatically.
 export default function GamesPage() {

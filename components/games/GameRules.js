@@ -3,6 +3,16 @@ export const ZOOM_HINT = "All the images are related to Christmas movies.";
 // "How to play" card, shown on the big screen before a game starts and on guests'
 // phones while they wait.
 export const RULES = {
+  coin: {
+    title: "Heads or Tails",
+    icon: "🪙",
+    rules: [
+      "Everyone stands up.",
+      "Before each flip, choose: hands on your head for Heads (First Mile), or hands on your hips for Tails (Last Mile).",
+      "The host flips the golden coin — guessed wrong? Sit down.",
+      "We keep flipping until 10 or fewer players are left standing!",
+    ],
+  },
   stage: {
     title: "Spotlight",
     icon: "🎤",
