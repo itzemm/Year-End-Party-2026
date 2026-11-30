@@ -19,7 +19,8 @@ const SLOT_ORDER = [ZOOM_TEST_SLOT, ...Array.from({ length: ZOOM_ROUNDS }, (_, i
 export default function ZoomAdmin() {
   const [items, setItems] = useState(null);
   const [error, setError] = useState("");
-  const [unsaved, setUnsaved] = useState({}); // slot -> true when it has unsaved changes
+  const [unsaved, setUnsaved] = useState({});
+  const [showItems, setShowItems] = useState(false); // pictures & answers hidden unless opened // slot -> true when it has unsaved changes
   const anyUnsaved = Object.values(unsaved).some(Boolean);
 
   // Warn before leaving the page with pictures that haven't been saved yet.
@@ -64,7 +65,19 @@ export default function ZoomAdmin() {
     <div className="stack">
       <HostPanel game={game} items={items} onControl={control} error={error} />
       <section className="panel">
-        <h2 className="panel-title">🖼️ Pictures &amp; answers</h2>
+        <div className="panel-head">
+          <h2 className="panel-title">🖼️ Pictures &amp; answers</h2>
+          <button className="btn small" onClick={() => setShowItems((v) => !v)} disabled={anyUnsaved && showItems}>
+            {showItems ? "🙈 Hide pictures & answers" : "👁 Show pictures & answers"}
+          </button>
+        </div>
+        {!showItems ? (
+          <p className="muted">
+            Hidden so nobody sees the answers on screen.{" "}
+            {items && `${items.filter(Boolean).length} of ${items.length} pictures saved${items.slice(0, ZOOM_ROUNDS).every(Boolean) ? " — ready to play" : ""}.`}
+          </p>
+        ) : (
+        <>
         <p className="muted">
           Upload one picture per round and type the answer. The <b>test round</b> (optional) is played first so everyone can practise —
           it never counts towards the scores. Add other accepted answers separated by commas (e.g. “mug, coffee cup”).
@@ -93,6 +106,8 @@ export default function ZoomAdmin() {
               />
             ))}
           </div>
+        )}
+        </>
         )}
       </section>
     </div>
