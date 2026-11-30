@@ -37,7 +37,7 @@ At the top of every admin section: **📱 Guests' Games tab shows: Nothing / Spo
 Everyone stands. Before each flip, guests put their hands on their **head for Heads (First Mile)** or on their **hips for Tails (Last Mile)**. Press **🪙 Show the coin** first: every screen switches to just the coin. Then press **🪙 Flip!** (or Space / →): the golden coin is tossed and tumbles end over end on the big screen and on guests' phones, then lands on **Heads – FIRST MILE** or **Tails – LAST MILE** (the GWM COO quarterback otter struck in gold: front view on heads — `public/coin/otter.webp`, back view on tails — `public/coin/otter-back.webp`). Wrong guess? Sit down. Flip as many times as you like, until 10 or fewer players are left. **↺ Start again** resets the flip counter.
 
 ### 1. Spotlight (on stage)
-1. **🎲 Draw 5 names**: 5 random guests are called up on stage, and their phones say “You're on stage!”. **Nobody is drawn twice** (until *Start over*). **↻ not here** swaps someone out.
+1. **🎲 Draw 5 names**: 5 random **checked-in** guests (same rule as the lucky draw — they have opened My Ticket) are called up on stage, and their phones say “You're on stage!”. **Nobody is drawn twice** (until *Start over*). **↻ not here** swaps someone out.
 2. **🎲 Reveal a random question** (short and quick to judge, e.g. “Who has the longest hair?”), **Different question**, or type your own.
 3. Tap the winner(s) and **🏆 Confirm**. **Next round** draws 5 new names.
 
