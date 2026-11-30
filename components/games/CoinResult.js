@@ -4,7 +4,7 @@ import { COIN_FACES } from "@/lib/rules";
 
 // "Heads — First Mile!" once the coin has landed; "Flipping…" while it's in the air.
 export default function CoinResult({ coin, now }) {
-  if (!coin?.flippedAt) return <p className="coin-waiting">Waiting for the first flip…</p>;
+  if (!coin?.flippedAt) return <p className="coin-waiting">{coin?.ready ? "Hands on your head for Heads, or on your hips for Tails!" : "Waiting for the first flip…"}</p>;
   if (now < coin.revealAt) return <p className="coin-waiting">Flipping…</p>;
   const heads = coin.result === "heads";
   return (

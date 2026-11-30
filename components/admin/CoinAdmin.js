@@ -34,7 +34,7 @@ export default function CoinAdmin() {
 
   // Space / → flips (presenter clicker friendly).
   const flipRef = useRef(null);
-  flipRef.current = !busy && !flying && !otherGame ? () => act("flip") : null;
+  flipRef.current = !busy && !flying && !otherGame ? () => act(coin?.ready ? "flip" : "ready") : null;
   useEffect(() => {
     const onKey = (e) => {
       if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
@@ -63,7 +63,7 @@ export default function CoinAdmin() {
           <h2 className="panel-title">🪙 Heads or Tails</h2>
           <div className="actions">
             <BigScreenButton big={big} />
-            {coin.flips > 0 && (
+            {coin.ready && (
               <button className="btn small ghost screen-hide" onClick={() => act("reset")} disabled={busy || flying}>
                 ↺ Start again
               </button>
@@ -71,14 +71,23 @@ export default function CoinAdmin() {
           </div>
         </div>
 
-        {coin.flips === 0 ? (
+        {!coin.ready ? (
           <div className="host-rules">
             <GameRules game="coin" big />
             <div className="host-rules-side">
-              <Coin flip={null} big />
+              <Coin flip={null} />
               <OtherGameNotice name={otherGame} />
-              {flipButton}
+              <button className="btn primary big" onClick={() => act("ready")} disabled={busy || Boolean(otherGame)}>
+                🪙 Show the coin
+              </button>
             </div>
+          </div>
+        ) : coin.flips === 0 ? (
+          <div className="host-play">
+            <Coin flip={null} big />
+            <p className="coin-waiting">Everyone stand up — hands on your head for Heads, or on your hips for Tails!</p>
+            <OtherGameNotice name={otherGame} />
+            {flipButton}
           </div>
         ) : (
           <div className="host-play">

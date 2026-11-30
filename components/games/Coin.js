@@ -49,43 +49,79 @@ function CoinFace({ side }) {
   );
 }
 
+// Layers that make up the coin's milled gold edge (seen when it's side-on).
+const EDGE_LAYERS = 14;
+
 // The golden coin. When `flip` changes ({ result, flippedAt, revealAt }) it is tossed
-// up, spins and lands on the result exactly at revealAt (server time).
+// up and tumbles end over end (like a thumb-flipped coin), then lands on the result
+// exactly at revealAt (server time).
+const TOSS = [
+  { offset: 0, transform: "translateY(0) scale(1)", easing: "cubic-bezier(0.2, 0.6, 0.4, 1)" },
+  { offset: 0.42, transform: "translateY(-32%) scale(1.06)", easing: "cubic-bezier(0.6, 0, 0.8, 0.4)" },
+  { offset: 0.84, transform: "translateY(0) scale(1)", easing: "ease-out" },
+  { offset: 0.91, transform: "translateY(-5%) scale(1.01)", easing: "ease-in" },
+  { offset: 1, transform: "translateY(0) scale(1)" },
+];
+const SHADOW = [
+  { offset: 0, transform: "scale(1)", opacity: 1 },
+  { offset: 0.42, transform: "scale(0.45)", opacity: 0.35 },
+  { offset: 0.84, transform: "scale(1)", opacity: 1 },
+  { offset: 0.91, transform: "scale(0.92)", opacity: 0.9 },
+  { offset: 1, transform: "scale(1)", opacity: 1 },
+];
+
 export default function Coin({ flip, big = false, phone = false }) {
-  const [rotation, setRotation] = useState(flip?.result === "tails" ? 180 : 0);
-  const [anim, setAnim] = useState(null); // { ms } while tossing
+  const rotation = useRef(flip?.result === "tails" ? 180 : 0);
+  const [, setLanded] = useState(0);
   const last = useRef(flip?.flippedAt ?? null);
+  const tossRef = useRef(null);
+  const coinRef = useRef(null);
+  const shadowRef = useRef(null);
 
   useEffect(() => {
     if (!flip?.flippedAt || flip.flippedAt === last.current) return;
     last.current = flip.flippedAt;
     const remaining = flip.revealAt - serverNow();
     const face = flip.result === "tails" ? 180 : 0;
-    if (remaining < 300) {
-      // Arrived after it landed: just show the result.
-      setAnim(null);
-      setRotation(face);
+    const from = rotation.current;
+    const to = Math.ceil(from / 360) * 360 + Math.max(4, Math.round(remaining / 380)) * 360 + face;
+    rotation.current = remaining < 300 ? face : to;
+    if (remaining < 300 || !coinRef.current?.animate) {
+      // Arrived after it landed (or no animation support): just show the result.
+      setLanded((n) => n + 1);
       return;
     }
-    const spins = Math.max(3, Math.round(remaining / 450));
-    setAnim({ ms: remaining, key: flip.flippedAt });
-    setRotation((r) => Math.ceil(r / 360) * 360 + spins * 360 + face);
-    const t = setTimeout(() => setAnim(null), remaining);
-    return () => clearTimeout(t);
+    // Tumble end over end at a steady rate, easing off just as it lands (~84%).
+    const spin = coinRef.current.animate([{ transform: `rotateX(${from}deg)` }, { transform: `rotateX(${to}deg)` }], {
+      duration: remaining * 0.86,
+      easing: "cubic-bezier(0.25, 0.35, 0.35, 1)",
+      fill: "forwards",
+    });
+    const toss = tossRef.current.animate(TOSS, { duration: remaining });
+    const shadow = shadowRef.current.animate(SHADOW, { duration: remaining });
+    spin.onfinish = () => {
+      setLanded((n) => n + 1); // commit the final angle to the style…
+      requestAnimationFrame(() => spin.cancel()); // …then drop the animation
+    };
+    return () => {
+      spin.cancel();
+      toss.cancel();
+      shadow.cancel();
+    };
   }, [flip?.flippedAt, flip?.revealAt, flip?.result]);
 
   return (
     <div className={`coin-stage ${big ? "big" : ""} ${phone ? "phone" : ""}`}>
-      <div className={`coin-toss ${anim ? "tossing" : ""}`} key={anim?.key} style={anim ? { animationDuration: `${anim.ms}ms` } : undefined}>
-        <div
-          className="coin3d"
-          style={{ transform: `rotateY(${rotation}deg)`, transition: anim ? `transform ${anim.ms}ms cubic-bezier(0.15, 0.55, 0.25, 1)` : "none" }}
-        >
+      <div className="coin-toss" ref={tossRef}>
+        <div className="coin3d" ref={coinRef} style={{ transform: `rotateX(${rotation.current}deg)` }}>
+          {Array.from({ length: EDGE_LAYERS }, (_, i) => (
+            <span key={i} className="coin-edge" style={{ "--z": i / (EDGE_LAYERS - 1) - 0.5 }} />
+          ))}
           <CoinFace side="heads" />
           <CoinFace side="tails" />
         </div>
       </div>
-      <div className={`coin-shadow ${anim ? "tossing" : ""}`} style={anim ? { animationDuration: `${anim.ms}ms` } : undefined} />
+      <div className="coin-shadow" ref={shadowRef} />
     </div>
   );
 }

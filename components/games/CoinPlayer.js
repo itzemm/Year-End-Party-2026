@@ -15,7 +15,7 @@ export default function CoinPlayer() {
     <div className="panel-inner coin-player">
       <Coin flip={coin.flippedAt ? coin : null} phone />
       <CoinResult coin={coin} now={now} />
-      {!coin.flips && <GameRules game="coin" />}
+      {!coin.ready && <GameRules game="coin" />}
     </div>
   );
 }
