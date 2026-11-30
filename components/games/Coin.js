@@ -3,9 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { serverNow } from "@/lib/hooks";
 
-// The GWM COO quarterback otter, struck in gold (same on both sides so its lettering reads correctly).
-const OTTER = { src: "/coin/otter.webp?v=hd", w: 878, h: 900 };
-function QuarterbackOtter() {
+// The GWM COO quarterback otter, struck in gold: front view on heads, back view
+// (number 1 jersey) on tails.
+const OTTERS = {
+  heads: { src: "/coin/otter.webp?v=hd", w: 878, h: 900 },
+  tails: { src: "/coin/otter-back.webp?v=1", w: 830, h: 900 },
+};
+function QuarterbackOtter({ side }) {
+  const OTTER = OTTERS[side];
   const h = 124;
   const w = (h * OTTER.w) / OTTER.h;
   return (
@@ -39,7 +44,7 @@ function CoinFace({ side }) {
           {heads ? "FIRST MILE" : "LAST MILE"}
         </textPath>
       </text>
-      <QuarterbackOtter />
+      <QuarterbackOtter side={side} />
       <text y="82" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="700" fontSize="12" letterSpacing="4" fill="#7a4f0e">
         {heads ? "HEADS" : "TAILS"}
       </text>
